@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Convite de Aniversário</title>
+
+<!-- Fontes: Baloo 2 (display, bem "blocos de brinquedo") + Quicksand (texto, redondinha e legível) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+  /* ============================================================
+     TOKENS — paleta inspirada nos blocos de madeira do tema
+     (vermelho / amarelo / azul) sobre um fundo creme aconchegante
+     ============================================================ */
+  :root{
+    --creme:        #FFF7EA;
+    --creme-escuro: #F4E9D3;
+    --vermelho:     #E5453A;
+    --vermelho-esc: #C53329;
+    --amarelo:      #FFC93C;
+    --amarelo-esc:  #E8AC1C;
+    --azul:         #1C5FA8;
+    --azul-esc:     #134580;
+    --tinta:         #233047;
+    --tinta-suave:   #5B6678;
+    --branco:        #FFFFFF;
+
+    --fonte-display: 'Baloo 2', system-ui, sans-serif;
+    --fonte-texto:   'Quicksand', system-ui, sans-serif;
+
+    --sombra-bloco: 0 8px 0 rgba(0,0,0,0.12), 0 14px 24px rgba(35,48,71,0.18);
+    --raio: 22px;
+  }
+
+  *{ box-sizing: border-box; }
+  html, body{ margin:0; padding:0; }
+
+  body{
+    background: var(--creme);
+    font-family: var(--fonte-texto);
+    color: var(--tinta);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  /* leve textura de "papel de festa" com bolinhas, bem discreta */
+  body::before{
+    content:"";
+    position: fixed;
+    inset: 0;
+    background-image: radial-gradient(rgba(28,95,168,0.05) 2px, transparent 2.5px);
+    background-size: 26px 26px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .pagina{
+    max-width: 480px;
+    margin: 0 auto;
+    min-height: 100vh;
+    background: var(--creme);
+    position: relative;
+    box-shadow: 0 0 60px rgba(0,0,0,0.08);
+    overflow: hidden;
+  }
+
+  /* ============================================================
+     HERO — foto da capa com selo de tema e nome em destaque
+     ============================================================ */
+  .hero{
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    background: var(--tinta);
+  }
+  .hero img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .hero::after{
+    content:"";
+    position:absolute;
+    left:0; right:0; bottom:0;
+    height: 62%;
+    background: linear-gradient(to top, rgba(20,28,45,0.92) 0%, rgba(20,28,45,0.55) 45%, rgba(20,28,45,0) 100%);
+  }
+
+  .selo-tema{
+    position: absolute;
+    top: 18px;
+    left: 18px;
+    z-index: 2;
+    background: var(--amarelo);
+    color: var(--vermelho-esc);
+    font-family: var(--fonte-display);
+    font-weight: 700;
+    font-size: 0.72rem;
+    letter-spacing: 0.04em;
+    padding: 8px 14px;
+    border-radius: 999px;
+    box-shadow: 0 4px 0 rgba(0,0,0,0.15);
+    transform: rotate(-3deg);
+  }
+
+  .hero-texto{
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    z-index: 2;
+    padding: 0 24px 26px;
+    text-align: center;
+    color: var(--branco);
+  }
+  .hero-texto .eyebrow{
+    font-family: var(--fonte-texto);
+    font-weight: 600;
+    font-size: 0.85rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    opacity: 0.85;
+    margin: 0 0 6px;
+  }
+  .hero-texto h1{
+    font-family: var(--fonte-display);
+    font-weight: 800;
+    font-size: clamp(2.4rem, 11vw, 3.1rem);
+    line-height: 1;
+    margin: 0 0 8px;
+    text-shadow: 0 4px 14px rgba(0,0,0,0.35);
+  }
+  .hero-texto .subfrase{
+    font-family: var(--fonte-display);
+    font-weight: 600;
+    font-size: 1.05rem;
+    margin: 0;
+  }
+  .hero-texto .subfrase strong{
+    color: var(--amarelo);
+  }
+
+  .contagem{
+    margin-top: 14px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255,255,255,0.14);
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 999px;
+    padding: 7px 16px;
+    font-size: 0.82rem;
+    font-weight: 600;
+  }
+  .contagem .ponto{
+    width: 7px; height: 7px; border-radius: 50%;
+    background: var(--amarelo);
+    display: inline-block;
+  }
+
+  /* ============================================================
+     ONDA decorativa entre a foto e o conteúdo
+     ============================================================ */
+  .onda{
+    display: block;
+    width: 100%;
+    margin-top: -2px;
+  }
+
+  /* ============================================================
+     BLOCOS — Data / Hora / Local, releitura dos cubos de madeira
+     ============================================================ */
+  .blocos{
+    position: relative;
+    z-index: 1;
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    padding: 6px 18px 8px;
+    margin-top: -34px;
+  }
+  .bloco{
+    flex: 1;
+    max-width: 132px;
+    aspect-ratio: 1 / 1;
+    border-radius: 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: var(--branco);
+    padding: 10px 6px;
+    box-shadow: var(--sombra-bloco);
+    border: 3px solid rgba(255,255,255,0.55);
+  }
+  .bloco:nth-child(1){ background: var(--vermelho); transform: rotate(-4deg); }
+  .bloco:nth-child(2){ background: var(--amarelo); color: var(--tinta); transform: rotate(2deg) translateY(6px); }
+  .bloco:nth-child(3){ background: var(--azul); transform: rotate(-2deg); }
+
+  .bloco .rotulo{
+    font-family: var(--fonte-texto);
+    font-weight: 700;
+    font-size: 0.62rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    opacity: 0.85;
+    margin-bottom: 4px;
+  }
+  .bloco .valor{
+    font-family: var(--fonte-display);
+    font-weight: 700;
+    font-size: 1.02rem;
+    line-height: 1.15;
+  }
+  .bloco .valor small{
+    display: block;
+    font-family: var(--fonte-texto);
+    font-weight: 600;
+    font-size: 0.66rem;
+    margin-top: 2px;
+    opacity: 0.85;
+  }
+
+  /* ============================================================
+     SEÇÕES gerais
+     ============================================================ */
+  .secao{
+    position: relative;
+    z-index: 1;
+    padding: 38px 26px;
+    text-align: center;
+  }
+  .secao h2{
+    font-family: var(--fonte-display);
+    font-weight: 700;
+    font-size: 1.5rem;
+    color: var(--azul-esc);
+    margin: 0 0 10px;
+  }
+  .secao p{
+    font-size: 0.96rem;
+    line-height: 1.55;
+    color: var(--tinta-suave);
+    margin: 0 0 20px;
+  }
+
+  .divisor{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap: 10px;
+    padding: 0 26px;
+  }
+  .divisor span{
+    width: 9px; height: 9px; border-radius: 50%;
+  }
+  .divisor span:nth-child(1){ background: var(--vermelho); }
+  .divisor span:nth-child(2){ background: var(--amarelo); }
+  .divisor span:nth-child(3){ background: var(--azul); }
+
+  /* Cartão de endereço */
+  .cartao-local{
+    background: var(--branco);
+    border-radius: var(--raio);
+    padding: 22px 20px;
+    text-align: left;
+    box-shadow: 0 10px 30px rgba(35,48,71,0.08);
+    border: 1px solid var(--creme-escuro);
+  }
+  .cartao-local .nome-local{
+    font-family: var(--fonte-display);
+    font-weight: 700;
+    font-size: 1.15rem;
+    color: var(--tinta);
+    margin: 0 0 4px;
+  }
+  .cartao-local .endereco{
+    font-size: 0.9rem;
+    color: var(--tinta-suave);
+    margin: 0 0 18px;
+    line-height: 1.5;
+  }
+
+  /* Botões */
+  .btn{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    border: none;
+    border-radius: 14px;
+    font-family: var(--fonte-display);
+    font-weight: 700;
+    font-size: 0.98rem;
+    padding: 15px 18px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .btn:active{ transform: translateY(2px); }
+
+  .btn-azul{
+    background: var(--azul);
+    color: var(--branco);
+    box-shadow: 0 6px 0 var(--azul-esc);
+  }
+  .btn-azul:hover{ filter: brightness(1.06); box-shadow: 0 7px 0 var(--azul-esc); transform: translateY(-1px); }
+  .btn-azul:active{ box-shadow: 0 3px 0 var(--azul-esc); }
+
+  .btn-vermelho{
+    background: var(--vermelho);
+    color: var(--branco);
+    box-shadow: 0 6px 0 var(--vermelho-esc);
+  }
+  .btn-vermelho:hover{ filter: brightness(1.06); box-shadow: 0 7px 0 var(--vermelho-esc); transform: translateY(-1px); }
+  .btn-vermelho:active{ box-shadow: 0 3px 0 var(--vermelho-esc); }
+
+  .btn-fantasma{
+    background: transparent;
+    color: var(--azul-esc);
+    border: 2px solid var(--azul-esc);
+    box-shadow: none;
+  }
+  .btn-fantasma:hover{ background: rgba(28,95,168,0.07); }
+
+  .btn svg{ width: 19px; height: 19px; flex-shrink: 0; }
+
+  /* RSVP */
+  .rsvp{
+    background: linear-gradient(160deg, var(--azul) 0%, var(--azul-esc) 100%);
+    color: var(--branco);
+    border-radius: var(--raio);
+    padding: 30px 22px;
+    position: relative;
+    overflow: hidden;
+  }
+  .rsvp::before{
+    content:"";
+    position:absolute;
+    top:-30px; right:-30px;
+    width: 120px; height: 120px;
+    background: rgba(255,201,60,0.18);
+    border-radius: 50%;
+  }
+  .rsvp h2{ color: var(--branco); }
+  .rsvp p{ color: rgba(255,255,255,0.85); }
+
+  /* ============================================================
+     MODAL de confirmação
+     ============================================================ */
+  .overlay{
+    position: fixed;
+    inset: 0;
+    background: rgba(20,28,45,0.55);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    z-index: 50;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+    padding: 0;
+  }
+  .overlay.ativo{
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .modal{
+    width: 100%;
+    max-width: 480px;
+    background: var(--creme);
+    border-radius: 26px 26px 0 0;
+    padding: 28px 24px 32px;
+    transform: translateY(100%);
+    transition: transform 0.32s cubic-bezier(.2,.9,.3,1.1);
+    position: relative;
+  }
+  .overlay.ativo .modal{ transform: translateY(0); }
+
+  .modal-alca{
+    width: 42px; height: 5px;
+    border-radius: 999px;
+    background: var(--creme-escuro);
+    margin: 0 auto 18px;
+  }
+
+  .modal-fechar{
+    position: absolute;
+    top: 16px; right: 16px;
+    width: 34px; height: 34px;
+    border-radius: 50%;
+    border: none;
+    background: var(--branco);
+    color: var(--tinta-suave);
+    font-size: 1.1rem;
+    line-height: 1;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  }
+
+  .modal h3{
+    font-family: var(--fonte-display);
+    font-weight: 700;
+    font-size: 1.3rem;
+    color: var(--tinta);
+    margin: 0 0 4px;
+    text-align: center;
+  }
+  .modal .modal-sub{
+    text-align: center;
+    color: var(--tinta-suave);
+    font-size: 0.9rem;
+    margin: 0 0 22px;
+  }
+
+  .campo{
+    margin-bottom: 8px;
+  }
+  .campo label{
+    display: block;
+    font-weight: 700;
+    font-size: 0.78rem;
+    letter-spacing: 0.03em;
+    color: var(--azul-esc);
+    margin-bottom: 8px;
+  }
+  .campo input{
+    width: 100%;
+    border: 2px solid var(--creme-escuro);
+    background: var(--branco);
+    border-radius: 14px;
+    padding: 14px 16px;
+    font-family: var(--fonte-texto);
+    font-weight: 600;
+    font-size: 1rem;
+    color: var(--tinta);
+    outline: none;
+    transition: border-color 0.18s ease;
+  }
+  .campo input::placeholder{ color: #B7BECB; font-weight: 500; }
+  .campo input:focus{ border-color: var(--azul); }
+  .campo input.erro{ border-color: var(--vermelho); animation: tremer 0.32s ease; }
+
+  @keyframes tremer{
+    0%,100%{ transform: translateX(0); }
+    25%{ transform: translateX(-6px); }
+    75%{ transform: translateX(6px); }
+  }
+
+  .msg-erro{
+    color: var(--vermelho-esc);
+    font-size: 0.8rem;
+    font-weight: 600;
+    height: 18px;
+    margin: 6px 2px 14px;
+    visibility: hidden;
+  }
+  .msg-erro.visivel{ visibility: visible; }
+
+  /* ============================================================
+     RODAPÉ
+     ============================================================ */
+  .rodape{
+    text-align: center;
+    padding: 30px 26px 44px;
+    position: relative;
+    z-index: 1;
+  }
+  .rodape .blocos-mini{
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    margin-bottom: 14px;
+  }
+  .rodape .blocos-mini span{
+    width: 10px; height: 10px; border-radius: 3px;
+  }
+  .rodape .blocos-mini span:nth-child(1){ background: var(--vermelho); }
+  .rodape .blocos-mini span:nth-child(2){ background: var(--amarelo); }
+  .rodape .blocos-mini span:nth-child(3){ background: var(--azul); }
+  .rodape p{
+    font-size: 0.82rem;
+    color: var(--tinta-suave);
+    margin: 0;
+  }
+  .rodape .marca{
+    font-family: var(--fonte-display);
+    font-weight: 700;
+    color: var(--azul-esc);
+  }
+
+  /* Acessibilidade: respeita preferência de menos movimento */
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  }
+
+  /* Foco visível para navegação por teclado */
+  button:focus-visible, a:focus-visible, input:focus-visible{
+    outline: 3px solid var(--amarelo);
+    outline-offset: 2px;
+  }
+</style>
+</head>
+<body>
+
+<div class="pagina">
+
+  <!-- ============ HERO ============ -->
+  <header class="hero">
+    <img src="capa-oliver.jpg" alt="Oliver Matheo sorrindo com os blocos Amor, Deus e Vida do tema Três Palavrinhas">
+    <span class="selo-tema">🎵 Tema: Três Palavrinhas</span>
+    <div class="hero-texto">
+      <p class="eyebrow">A festa é dele!</p>
+      <h1>Oliver Matheo</h1>
+      <p class="subfrase">vai completar <strong>1 aninho</strong>!</p>
+      <div class="contagem" id="contagem">
+        <span class="ponto"></span><span id="contagem-texto">Calculando a contagem...</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- onda decorativa -->
+  <svg class="onda" viewBox="0 0 480 40" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0,40 L0,18 C70,2 130,32 220,16 C300,2 380,28 480,10 L480,40 Z" fill="#FFF7EA"></path>
+  </svg>
+
+  <!-- ============ BLOCOS: DATA / HORA / LOCAL ============ -->
+  <div class="blocos">
+    <div class="bloco">
+      <span class="rotulo">Data</span>
+      <span class="valor">04/08<small>terça-feira</small></span>
+    </div>
+    <div class="bloco">
+      <span class="rotulo">Hora</span>
+      <span class="valor">18h<small>chegue na hora!</small></span>
+    </div>
+    <div class="bloco">
+      <span class="rotulo">Local</span>
+      <span class="valor">Santo Strike<small>Duque de Caxias</small></span>
+    </div>
+  </div>
+
+  <!-- ============ LOCAL DO EVENTO ============ -->
+  <section class="secao">
+    <h2>Onde a festa acontece</h2>
+    <p>Separe a data: <strong>04 de agosto de 2026</strong>, a partir das <strong>18h</strong>, vamos celebrar o primeiro aninho do Oliver Matheo com muita música e cor!</p>
+
+    <div class="cartao-local">
+      <p class="nome-local">📍 Santo Strike</p>
+      <p class="endereco">R. Beira Linha, 84 — Jardim Glória<br>Duque de Caxias - RJ, 25045-366</p>
+      <a class="btn btn-azul" href="https://maps.google.com" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 1 1 18 0Z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+        Ver Local do Evento
+      </a>
+    </div>
+  </section>
+
+  <div class="divisor"><span></span><span></span><span></span></div>
+
+  <!-- ============ CONFIRMAÇÃO DE PRESENÇA ============ -->
+  <section class="secao">
+    <div class="rsvp">
+      <h2>Vai brincar com a gente?</h2>
+      <p>Confirme a presença do convidado(a) para ajudarmos a organizar tudo com carinho.</p>
+      <button class="btn btn-vermelho" id="btn-abrir-rsvp">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+        Confirmar Presença
+      </button>
+    </div>
+  </section>
+
+  <!-- ============ RODAPÉ ============ -->
+  <footer class="rodape">
+    <div class="blocos-mini"><span></span><span></span><span></span></div>
+    <p>Com muito amor, a família espera por você 💙<br>
+    <span class="marca">Oliver Matheo</span> · 1 aninho · Três Palavrinhas</p>
+  </footer>
+
+</div>
+
+<!-- ============ MODAL: FORMULÁRIO DE PRESENÇA ============ -->
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
+  <div class="modal">
+    <div class="modal-alca"></div>
+    <button class="modal-fechar" id="btn-fechar-rsvp" aria-label="Fechar">✕</button>
+    <h3 id="modal-titulo">Confirme sua presença</h3>
+    <p class="modal-sub">Insira o nome do convidado(a)</p>
+
+    <div class="campo">
+      <label for="campo-nome">Nome do convidado(a)</label>
+      <input type="text" id="campo-nome" placeholder="Insira o nome do convidado(a)" autocomplete="name">
+    </div>
+    <p class="msg-erro" id="msg-erro">Por favor, digite o nome do convidado(a).</p>
+
+    <button class="btn btn-azul" id="btn-enviar-rsvp">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 14.2c-.3-.1-1.6-.8-1.8-.9-.2-.1-.4-.1-.6.1-.2.2-.6.8-.8 1-.1.2-.3.2-.5.1-1.5-.6-2.7-1.5-3.7-3-.2-.3 0-.4.1-.6.2-.2.4-.5.5-.7.1-.2.1-.4 0-.6-.1-.2-.7-1.7-1-2.3-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9 1-.9 2.3 0 1.4 1 2.7 1.1 2.9.1.2 2 3.1 4.9 4.2 2.4 1 2.9.8 3.4.8.6-.1 1.6-.7 1.8-1.3.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.6-.3Z"></path><path d="M12 2a10 10 0 0 0-8.5 15.3L2 22l4.8-1.5A10 10 0 1 0 12 2Zm5.9 14.1c-.4 1.1-2 2-3.1 2.2-.8.1-1.8.2-5.8-1.5-3.8-1.7-6.2-5.6-6.4-5.9-.2-.3-1.6-2.1-1.6-4 0-1.9 1-2.9 1.3-3.2.3-.4.7-.5 1-.5h.7c.2 0 .5 0 .7.6.3.7 1 2.3 1.1 2.5.1.2.2.4 0 .7-.1.2-.2.4-.4.6-.2.2-.4.4-.5.6-.2.2-.3.4-.1.7 1.2 2.1 2.8 3.4 5 4.3.3.1.5.1.6-.1.2-.2.7-.8.9-1.1.2-.3.4-.2.6-.1.3.1 2 1 2.3 1.1.3.1.5.2.6.4.1.2.1.8-.3 1.7Z"></path></svg>
+      Enviar Confirmação
+    </button>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ====================================================
+     1) CONTAGEM REGRESSIVA até o evento
+     Data/hora do evento: 04/08/2026 às 18:00 (fuso de Brasília)
+     ==================================================== */
+  var DATA_EVENTO = new Date("2026-08-04T18:00:00-03:00");
+
+  function atualizarContagem(){
+    var elTexto = document.getElementById("contagem-texto");
+    var agora = new Date();
+    var diffMs = DATA_EVENTO - agora;
+
+    if (diffMs <= 0){
+      elTexto.textContent = "Hoje é o grande dia! 🎉";
+      return;
+    }
+    var dias = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+    if (dias > 1){
+      elTexto.textContent = "Faltam " + dias + " dias para a festa!";
+    } else if (dias === 1){
+      elTexto.textContent = "Falta 1 dia para a festa!";
+    } else {
+      var horas = Math.floor(diffMs / (1000 * 60 * 60));
+      elTexto.textContent = "Faltam " + horas + "h para a festa!";
+    }
+  }
+  atualizarContagem();
+
+  /* ====================================================
+     2) ABRIR / FECHAR o modal de confirmação de presença
+     ==================================================== */
+  var overlay      = document.getElementById("overlay");
+  var btnAbrir      = document.getElementById("btn-abrir-rsvp");
+  var btnFechar     = document.getElementById("btn-fechar-rsvp");
+  var campoNome     = document.getElementById("campo-nome");
+  var msgErro       = document.getElementById("msg-erro");
+  var btnEnviar     = document.getElementById("btn-enviar-rsvp");
+
+  function abrirModal(){
+    overlay.classList.add("ativo");
+    document.body.style.overflow = "hidden";
+    // pequena espera para o input já estar visível antes do foco
+    window.setTimeout(function(){ campoNome.focus(); }, 250);
+  }
+
+  function fecharModal(){
+    overlay.classList.remove("ativo");
+    document.body.style.overflow = "";
+    campoNome.classList.remove("erro");
+    msgErro.classList.remove("visivel");
+  }
+
+  btnAbrir.addEventListener("click", abrirModal);
+  btnFechar.addEventListener("click", fecharModal);
+
+  // fecha clicando fora do cartão do modal
+  overlay.addEventListener("click", function(evento){
+    if (evento.target === overlay){ fecharModal(); }
+  });
+
+  // fecha com a tecla Esc
+  document.addEventListener("keydown", function(evento){
+    if (evento.key === "Escape" && overlay.classList.contains("ativo")){
+      fecharModal();
+    }
+  });
+
+  // some com o erro enquanto a pessoa digita
+  campoNome.addEventListener("input", function(){
+    campoNome.classList.remove("erro");
+    msgErro.classList.remove("visivel");
+  });
+
+  // envia com a tecla Enter
+  campoNome.addEventListener("keydown", function(evento){
+    if (evento.key === "Enter"){ enviarConfirmacao(); }
+  });
+
+  /* ====================================================
+     3) VALIDAÇÃO + ENVIO AUTOMÁTICO PARA O WHATSAPP
+     ==================================================== */
+  var NUMERO_WHATSAPP = "5521970678252"; // +55 21 97067-8252
+
+  function enviarConfirmacao(){
+    var nome = campoNome.value.trim();
+
+    if (nome === ""){
+      campoNome.classList.add("erro");
+      msgErro.classList.add("visivel");
+      campoNome.focus();
+      return;
+    }
+
+    var mensagem = "Olá! Presença confirmada para o evento. Convidado(a): " + nome;
+    var url = "https://wa.me/" + NUMERO_WHATSAPP + "?text=" + encodeURIComponent(mensagem);
+
+    window.open(url, "_blank", "noopener,noreferrer");
+
+    fecharModal();
+    campoNome.value = "";
+  }
+
+  btnEnviar.addEventListener("click", enviarConfirmacao);
+
+})();
+</script>
+
+</body>
+</html>
